@@ -1,38 +1,146 @@
-.App {
-  text-align: center;
+.landing-page {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: hidden;
+  background: #101010;
+  color: #f8f8f8;
 }
 
-.App-logo {
-  height: 40vmin;
+.ambient-glow {
+  position: absolute;
+  z-index: -1;
+  width: 640px;
+  height: 640px;
+  bottom: -425px;
+  left: -300px;
+  border-radius: 50%;
+  background: rgba(209, 194, 69, .16);
+  filter: blur(88px);
   pointer-events: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.hero {
+  width: min(100% - 10.8%, 1520px);
+  padding: clamp(42px, 5.2vh, 70px) 0 80px;
+  text-align: center;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.brand-mark {
+  position: relative;
+  width: fit-content;
+  margin: 0 auto 38px;
+  color: #f5f5f5;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(76px, 7.5vw, 106px);
+  font-weight: 900;
+  line-height: 1;
+  transform: skew(-7deg);
+  text-shadow: 2px 3px 0 #777;
+}
+
+.brand-spark {
+  position: absolute;
+  bottom: -9px;
+  left: -11px;
+  color: #9c9c9c;
+  font-size: 30px;
+  transform: rotate(-23deg);
+}
+
+.eyebrow {
+  margin: 0 0 29px;
+  color: #fff89a;
+  font-size: clamp(17px, 2vw, 34px);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+h1 {
+  max-width: 1250px;
+  margin: 0 auto;
+  font-size: clamp(34px, 3.5vw, 62px);
+  font-weight: 500;
+  letter-spacing: -.045em;
+  line-height: 1.17;
+}
+
+.highlight {
+  color: #fff89a;
+}
+
+.hero-description {
+  margin: 33px auto 42px;
+  max-width: 1150px;
+  font-size: clamp(19px, 2vw, 31px);
+  font-weight: 400;
+  line-height: 1.43;
+}
+
+.booking-button {
   display: flex;
-  flex-direction: column;
+  width: 100%;
+  min-height: 89px;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  border-radius: 13px;
+  background: #fff78c;
+  color: #101010;
+  font-size: clamp(17px, 2vw, 34px);
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color .2s, transform .2s;
 }
 
-.App-link {
-  color: #61dafb;
+.booking-button:hover {
+  background: #ffed5c;
+  transform: translateY(-2px);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.booking-button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 5px;
+}
+
+@media (max-width: 700px) {
+  .hero {
+    width: min(100% - 36px, 560px);
+    padding-top: 64px;
   }
-  to {
-    transform: rotate(360deg);
+
+  .brand-mark {
+    margin-bottom: 45px;
+  }
+
+  .eyebrow {
+    margin-bottom: 24px;
+  }
+
+  h1 {
+    letter-spacing: -.035em;
+  }
+
+  .desktop-break {
+    display: none;
+  }
+
+  .hero-description {
+    margin: 26px auto 32px;
+  }
+
+  .booking-button {
+    min-height: 72px;
+    padding: 12px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .booking-button {
+    transition: none;
   }
 }
