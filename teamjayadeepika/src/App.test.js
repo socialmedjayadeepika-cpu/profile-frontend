@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+test('renders the coaching landing page and the Calendly booking link', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('5 Lakhs A Month');
+  expect(screen.getByRole('link', { name: 'BOOK A CALL WITH OUR TEAM' })).toHaveAttribute('href', 'https://calendly.com/jayadeepika-n/coaching-business-discovery-call?month=2026-12');
 });
