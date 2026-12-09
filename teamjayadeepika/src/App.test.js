@@ -19,3 +19,9 @@ test('primary navigation links point to real home page sections', () => {
   }
   expect(screen.getByRole('link', { name: 'Book a call' })).toHaveAttribute('href', '#contact');
 });
+
+test('shows Jayadeepika’s portrait in the homepage hero', () => {
+  render(<App />);
+  expect(screen.getByRole('img', { name: 'Jayadeepika Nadikattu' })).toHaveAttribute('src', expect.stringContaining('/jayadeepika-profile.webp'));
+  expect(screen.queryByLabelText('Programme overview')).not.toBeInTheDocument();
+});
