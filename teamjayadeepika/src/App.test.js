@@ -9,3 +9,13 @@ test('renders positioning and working discovery call destinations', () => {
   links.forEach(link => expect(link).toHaveAttribute('href', 'https://calendly.com/jayadeepikanadikattu/coaching-business-discovery-call'));
   expect(screen.getByText('Weeks 13–16')).toBeInTheDocument();
 });
+
+test('primary navigation links point to real home page sections', () => {
+  render(<App />);
+  const nav = screen.getByRole('navigation', { name: 'Main navigation' });
+  for (const link of nav.querySelectorAll('a')) {
+    const id = link.getAttribute('href').slice(1);
+    expect(document.getElementById(id)).toBeInTheDocument();
+  }
+  expect(screen.getByRole('link', { name: 'Book a call' })).toHaveAttribute('href', '#contact');
+});
