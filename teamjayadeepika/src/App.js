@@ -12,12 +12,16 @@ function BookingLink({children = 'Book your discovery call', className = ''}) {
   return <a className={'booking-button ' + className} href={bookingUrl} target="_blank" rel="noopener noreferrer">{children}<span aria-hidden="true">↗</span></a>;
 }
 
+function BrandLogo() {
+  return <img className="brand-mark" src={`${process.env.PUBLIC_URL}/tj-logo.svg`} alt="" aria-hidden="true" width="42" height="42" />;
+}
+
 function App() {
   return (
     <div className="landing-page">
       <a className="skip-link" href="#top">Skip to content</a>
       <header className="site-header">
-        <a className="brand" href="#top"><span className="brand-mark" aria-hidden="true">J.</span><span>Team Jayadeepika<small>EXPERT TO COACH</small></span></a>
+        <a className="brand" href="#top"><BrandLogo /><span>Team Jayadeepika<small>EXPERT TO COACH</small></span></a>
         <nav className="primary-nav" aria-label="Main navigation">
           <a href="#top">Home</a>
           <a href="#about">Who it's for</a>
@@ -70,7 +74,7 @@ function App() {
         </section>
       </main>
       <footer className="site-footer">
-        <div><a className="brand footer-brand" href="#top"><span className="brand-mark" aria-hidden="true">J.</span><span>Team Jayadeepika</span></a><p>Build with clarity. Grow with intention.</p></div>
+        <div><a className="brand footer-brand" href="#top"><BrandLogo /><span>Team Jayadeepika</span></a><p>Build with clarity. Grow with intention.</p></div>
         <nav aria-label="Footer navigation"><a href="#about">Who it's for</a><a href="#programme">Programme</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></nav>
       </footer>
     </div>
