@@ -107,7 +107,8 @@
 .booking-intro .section-description{margin:14px auto 0}
 .booking-calendar{
   width:100%;
-  max-width:1000px;
+  /* Calendly needs at least 1100px of embed width for its two-column layout. */
+  max-width:1240px;
   margin:0 auto;
   min-width:0;
   background:#fff;
