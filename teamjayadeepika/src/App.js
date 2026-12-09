@@ -39,12 +39,9 @@ function App() {
             <BookingLink />
             <p className="call-note">Free 30-minute Zoom call · Choose your slot & complete a short application.</p>
           </div>
-          <aside className="hero-card" aria-label="Programme overview">
-            <div className="card-top"><span>THE EXPERT TO COACH PROGRAMME</span><span aria-hidden="true">✳</span></div>
-            <div className="duration"><strong>16</strong><span>weeks of<br/>guided implementation</span></div>
-            <div className="hero-steps"><span>01 &nbsp; Strategy & offer</span><span>02 &nbsp; Personal brand & leads</span><span>03 &nbsp; Sales & onboarding</span><span>04 &nbsp; Repeatable systems</span></div>
-            <p>Live group training · Individual feedback · Practical assignments</p>
-          </aside>
+          <div className="hero-portrait">
+            <img src={`${process.env.PUBLIC_URL}/jayadeepika-profile.webp`} alt="Jayadeepika Nadikattu" fetchPriority="high" />
+          </div>
         </section>
         <section id="about" className="fit-section" aria-labelledby="fit-title">
           <div><p className="eyebrow">WHO IT IS FOR</p><h2 id="fit-title">You bring the expertise.<br/>We guide the business.</h2></div>
