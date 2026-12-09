@@ -93,3 +93,41 @@
 @media(max-width:900px){.site-header{flex-wrap:wrap;gap:12px;justify-content:space-between}.primary-nav{order:3;flex-basis:100%;justify-content:flex-start;gap:14px 24px;padding:8px 0 2px}.landing-page main,.landing-page section[id]{scroll-margin-top:135px}.faq-section{grid-template-columns:1fr}.hero{grid-template-columns:1fr;gap:0;margin-top:20px}.hero-copy{padding:clamp(28px,6vw,52px)}.hero-portrait{width:100%;padding:24px 20px 0}.hero-portrait img{width:min(100%,420px);max-height:500px}.phase-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fit-section,.closing{grid-template-columns:1fr}}
 @media(max-width:480px){.site-header{padding:12px 0;gap:9px}.brand{gap:8px;font-size:13px}.brand-mark{width:34px;height:34px}.brand small{font-size:8px}.nav-cta{padding:9px 10px;font-size:12px;gap:6px}.primary-nav{justify-content:space-between;gap:8px}.primary-nav a{font-size:12px}.site-footer nav{gap:10px 16px}.landing-page main,.landing-page section[id]{scroll-margin-top:115px}.hero{border-radius:18px;margin:16px 0 26px}.hero-copy{padding:26px 22px 30px}.hero h1{font-size:clamp(32px,9vw,45px)}.hero-portrait img{max-height:420px}.booking-button{width:100%}.phase-grid{grid-template-columns:1fr}.site-footer{flex-direction:column;align-items:flex-start;gap:18px}}
 @media(prefers-reduced-motion:reduce){.booking-button{transition:none}}
+
+/* Inline booking, positioned immediately after the homepage hero. */
+.booking-section{
+  min-width:0;
+  margin:0 0 36px;
+  padding:clamp(28px,4vw,56px) 0 24px;
+  border-bottom:1px solid #ded2c1;
+  text-align:center;
+}
+.booking-intro{padding:0 12px;margin:0 auto 24px;max-width:780px}
+.booking-intro .eyebrow{justify-content:center;color:var(--sage);margin-bottom:12px}
+.booking-intro .section-description{margin:14px auto 0}
+.booking-calendar{
+  width:100%;
+  max-width:1000px;
+  margin:0 auto;
+  min-width:0;
+  background:#fff;
+  border:1px solid #e0d4c3;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 12px 32px #152c4010;
+}
+.booking-widget{width:100%;min-width:0;height:700px}
+.booking-widget[hidden]{display:none}
+.booking-widget iframe{display:block;width:100%;border:0}
+.calendar-status{margin:0;padding:18px 20px;color:var(--muted);font-size:14px;line-height:1.5}
+.booking-fallback{margin:18px 12px 0;font-size:13px;line-height:1.6;color:var(--muted)}
+.booking-fallback a{color:var(--navy);font-weight:700;text-underline-offset:3px}
+@media(max-width:480px){
+  .booking-section{margin-bottom:26px;padding:22px 0}
+  .booking-intro{padding:0 8px}
+  .booking-calendar{border-radius:12px}
+  .booking-widget{height:750px}
+}
+@media(min-width:320px) and (max-width:361px){
+  .booking-calendar{width:calc(100% + 40px);max-width:none;margin-inline:-20px;border-inline:0;border-radius:0}
+}
