@@ -1,58 +1,56 @@
 import './App.css';
 
 const bookingUrl = 'https://calendly.com/jayadeepikanadikattu/coaching-business-discovery-call';
+const phases = [
+  ['01', 'Weeks 1–4', 'Build your foundation', 'Validate your niche, define your audience, design your offer and set up a simple coaching business.'],
+  ['02', 'Weeks 5–8', 'Build your presence', 'Create an organic content strategy, build authority and start conversations with potential clients.'],
+  ['03', 'Weeks 9–12', 'Convert interest into clients', 'Practice discovery calls, qualify leads, follow up and onboard paying clients.'],
+  ['04', 'Weeks 13–16', 'Make it repeatable', 'Review your results, improve your sales and delivery systems, and build processes for a lean team.'],
+];
+
+function BookingLink({children = 'Book your discovery call', className = ''}) {
+  return <a className={'booking-button ' + className} href={bookingUrl} target="_blank" rel="noopener noreferrer">{children}<span aria-hidden="true">↗</span></a>;
+}
 
 function App() {
   return (
     <div className="landing-page">
       <header className="site-header">
-        <div className="brand">
-          <span className="brand-mark" aria-hidden="true">J.</span>
-          <span>Team Jayadeepika</span>
-        </div>
-        <span className="header-note">Coaching business growth</span>
+        <a className="brand" href="#top"><span className="brand-mark" aria-hidden="true">J.</span><span>Team Jayadeepika</span></a>
+        <a className="header-link" href="#programme">Explore the programme <span aria-hidden="true">↓</span></a>
       </header>
-
-      <main className="hero">
-        <section className="hero-copy" aria-labelledby="hero-title">
-          <p className="eyebrow"><span aria-hidden="true" /> FOR COACHES ALREADY DOING 5 LAKHS A MONTH</p>
-          <h1 id="hero-title">Make <em>5 Lakhs A Month</em> consistent, then take it to 10 lakhs.</h1>
-          <p className="hero-description">
-            We help you build your own content team so you never work more than 2 hours a day on content, using our <strong>Stupid Simple System.</strong>
-          </p>
-          <a className="booking-button" href={bookingUrl} target="_blank" rel="noopener noreferrer">
-            BOOK A CALL WITH OUR TEAM <span aria-hidden="true">↗</span>
-          </a>
-          <p className="call-note">Coaching business discovery call</p>
+      <main id="top">
+        <section className="hero" aria-labelledby="hero-title">
+          <div className="hero-copy">
+            <p className="eyebrow"><span aria-hidden="true" /> FOR EXPERTS & ASPIRING COACHES</p>
+            <h1 id="hero-title">Turn your expertise into an <em>online coaching business.</em></h1>
+            <p className="hero-description">Build a high-value coaching offer, attract clients organically through your personal brand, and develop a business you can run with a lean team.</p>
+            <BookingLink />
+            <p className="call-note">Free 30-minute Zoom call · Choose your slot & complete a short application.</p>
+          </div>
+          <aside className="hero-card" aria-label="Programme overview">
+            <div className="card-top"><span>THE EXPERT TO COACH PROGRAMME</span><span aria-hidden="true">✳</span></div>
+            <div className="duration"><strong>16</strong><span>weeks of<br/>guided implementation</span></div>
+            <div className="hero-steps"><span>01 &nbsp; Strategy & offer</span><span>02 &nbsp; Personal brand & leads</span><span>03 &nbsp; Sales & onboarding</span><span>04 &nbsp; Repeatable systems</span></div>
+            <p>Live group training · Individual feedback · Practical assignments</p>
+          </aside>
         </section>
-
-        <aside className="growth-card" aria-label="Your coaching business growth goals">
-          <div className="card-heading">
-            <span>THE GROWTH ROADMAP</span>
-            <span className="card-symbol" aria-hidden="true">✳</span>
-          </div>
-          <div className="growth-goals">
-            <div className="goal">
-              <span className="goal-label">01 / BUILD CONSISTENCY</span>
-              <span className="goal-value">₹5<span>L</span></span>
-              <span className="goal-note">Monthly revenue goal</span>
-            </div>
-            <div className="growth-connector" aria-hidden="true"><span>↓</span></div>
-            <div className="goal next-goal">
-              <span className="goal-label">02 / SCALE YOUR BUSINESS</span>
-              <span className="goal-value">₹10<span>L</span></span>
-              <span className="goal-note">Next monthly revenue goal</span>
-            </div>
-          </div>
-          <div className="card-footer"><span className="footer-dot" aria-hidden="true" /> Your content team. Your growth system.</div>
-        </aside>
+        <section className="fit-section" aria-labelledby="fit-title">
+          <div><p className="eyebrow">WHO IT IS FOR</p><h2 id="fit-title">You bring the expertise.<br/>We guide the business.</h2></div>
+          <ul><li>You have a credible skill, professional experience or a transformation you can teach.</li><li>You want to launch a coaching programme or have started but lack a clear business system.</li><li>You are ready to implement weekly, receive feedback and build organically.</li></ul>
+        </section>
+        <section id="programme" className="programme" aria-labelledby="programme-title">
+          <p className="eyebrow">YOUR IMPLEMENTATION ROADMAP</p><h2 id="programme-title">Four phases. One clear direction.</h2>
+          <p className="section-description">One common business-building curriculum with examples tailored to your expertise and individual feedback along the way.</p>
+          <div className="phase-grid">{phases.map(([number,weeks,title,description]) => <article className="phase-card" key={number}><div className="phase-meta"><span>{number}</span><span>{weeks}</span></div><h3>{title}</h3><p>{description}</p></article>)}</div>
+        </section>
+        <section className="closing" aria-labelledby="closing-title">
+          <div><p className="eyebrow">READY TO BUILD?</p><h2 id="closing-title">Let's find out if we're the right fit.</h2><p>Discuss your expertise, business goals, challenges and the programme investment on your discovery call.</p></div>
+          <div><BookingLink/><p className="closing-note">Guidance, systems and feedback are provided; client and revenue outcomes depend on your implementation and market.</p></div>
+        </section>
       </main>
-      <footer className="site-footer">
-        <span>TEAM JAYADEEPIKA</span>
-        <span>Build a team. Create consistently. Grow with intention.</span>
-      </footer>
+      <footer className="site-footer"><span>TEAM JAYADEEPIKA</span><span>Build with clarity. Grow with intention.</span></footer>
     </div>
   );
 }
-
 export default App;
