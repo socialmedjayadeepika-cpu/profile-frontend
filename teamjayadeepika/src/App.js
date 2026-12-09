@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import './App.css';
 
 const bookingUrl = 'https://calendly.com/jayadeepikanadikattu/coaching-business-discovery-call';
@@ -9,7 +10,83 @@ const phases = [
 ];
 
 function BookingLink({children = 'Book your discovery call', className = ''}) {
-  return <a className={'booking-button ' + className} href={bookingUrl} target="_blank" rel="noopener noreferrer">{children}<span aria-hidden="true">↗</span></a>;
+  return <a className={'booking-button ' + className} href="#booking">{children}<span aria-hidden="true">↓</span></a>;
+}
+
+function BookingSection() {
+  const widgetRef = useRef(null);
+  const [status, setStatus] = useState('loading');
+
+  useEffect(() => {
+    const parent = widgetRef.current;
+    if (!parent) return undefined;
+
+    let active = true;
+    let script = document.getElementById('calendly-widget-script');
+    const initialize = () => {
+      if (!active || !window.Calendly?.initInlineWidget) {
+        if (active) setStatus('error');
+        return;
+      }
+      try {
+        parent.replaceChildren();
+        window.Calendly.initInlineWidget({
+          url: bookingUrl,
+          parentElement: parent,
+          resize: true,
+        });
+        setStatus('ready');
+      } catch {
+        setStatus('error');
+      }
+    };
+    const handleError = () => {
+      if (active) setStatus('error');
+    };
+
+    if (window.Calendly?.initInlineWidget) {
+      initialize();
+    } else {
+      const newScript = !script;
+      if (newScript) {
+        script = document.createElement('script');
+        script.id = 'calendly-widget-script';
+        script.src = 'https://assets.calendly.com/assets/external/widget.js';
+        script.async = true;
+      }
+      script.addEventListener('load', initialize);
+      script.addEventListener('error', handleError);
+      if (newScript) document.head.appendChild(script);
+    }
+
+    return () => {
+      active = false;
+      script?.removeEventListener('load', initialize);
+      script?.removeEventListener('error', handleError);
+      parent.replaceChildren();
+    };
+  }, []);
+
+  return (
+    <section id="booking" className="booking-section" aria-labelledby="booking-title">
+      <div className="booking-intro">
+        <p className="eyebrow">LET'S TALK ABOUT YOUR BUSINESS</p>
+        <h2 id="booking-title">Book your discovery call.</h2>
+        <p className="section-description">Choose a date and time that works for you. Your free 30-minute Zoom call is the first step towards building your coaching business.</p>
+      </div>
+      <div className="booking-calendar">
+        {status === 'loading' && <p className="calendar-status" role="status">Loading available appointments…</p>}
+        {status === 'error' && <p className="calendar-status" role="status">The calendar is currently unavailable. You can still book directly using the link below.</p>}
+        <div
+          className="booking-widget"
+          ref={widgetRef}
+          data-url={bookingUrl}
+          hidden={status === 'error'}
+        />
+      </div>
+      <p className="booking-fallback">Prefer to book in a separate tab? <a href={bookingUrl} target="_blank" rel="noopener noreferrer">Open Calendly <span aria-hidden="true">↗</span></a></p>
+    </section>
+  );
 }
 
 function BrandLogo() {
@@ -28,7 +105,7 @@ function App() {
           <a href="#programme">Programme</a>
           <a href="#faq">FAQs</a>
         </nav>
-        <a className="nav-cta" href="#contact">Book a call <span aria-hidden="true">↗</span></a>
+        <a className="nav-cta" href="#booking">Book a call <span aria-hidden="true">↓</span></a>
       </header>
       <main id="top">
         <section className="hero" aria-labelledby="hero-title">
@@ -43,6 +120,7 @@ function App() {
             <img src={`${process.env.PUBLIC_URL}/jayadeepika-profile.webp`} alt="Jayadeepika Nadikattu" fetchPriority="high" />
           </div>
         </section>
+        <BookingSection />
         <section id="about" className="fit-section" aria-labelledby="fit-title">
           <div><p className="eyebrow">WHO IT IS FOR</p><h2 id="fit-title">You bring the expertise.<br/>We guide the business.</h2></div>
           <ul><li>You have a credible skill, professional experience or a transformation you can teach.</li><li>You want to launch a coaching programme or have started but lack a clear business system.</li><li>You are ready to implement weekly, receive feedback and build organically.</li></ul>
