@@ -90,8 +90,6 @@
 .site-footer p{margin:9px 0 0}
 .footer-brand{font-size:15px}
 .footer-brand .brand-mark{width:34px;height:34px}
-@media(max-width:900px){.site-header{flex-wrap:wrap;gap:12px;justify-content:space-between}.primary-nav{order:3;flex-basis:100%;justify-content:flex-start;gap:14px 24px;padding:8px 0 2px}.landing-page main,.landing-page section[id]{scroll-margin-top:135px}.faq-section{grid-template-columns:1fr}.hero{grid-template-columns:1fr;gap:0;margin-top:20px}.hero-copy{padding:clamp(28px,6vw,52px)}.hero-portrait{width:100%;padding:24px 20px 0}.hero-portrait img{width:min(100%,420px);max-height:500px}.phase-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fit-section,.closing{grid-template-columns:1fr}}
-@media(max-width:480px){.site-header{padding:12px 0;gap:9px}.brand{gap:8px;font-size:13px}.brand-mark{width:34px;height:34px}.brand small{font-size:8px}.nav-cta{padding:9px 10px;font-size:12px;gap:6px}.primary-nav{justify-content:space-between;gap:8px}.primary-nav a{font-size:12px}.site-footer nav{gap:10px 16px}.landing-page main,.landing-page section[id]{scroll-margin-top:115px}.hero{border-radius:18px;margin:16px 0 26px}.hero-copy{padding:26px 22px 30px}.hero h1{font-size:clamp(32px,9vw,45px)}.hero-portrait img{max-height:420px}.booking-button{width:100%}.phase-grid{grid-template-columns:1fr}.site-footer{flex-direction:column;align-items:flex-start;gap:18px}}
 @media(prefers-reduced-motion:reduce){.booking-button{transition:none}}
 
 /* Inline booking, positioned immediately after the homepage hero. */
@@ -123,12 +121,124 @@
 .calendar-status{margin:0;padding:18px 20px;color:var(--muted);font-size:14px;line-height:1.5}
 .booking-fallback{margin:18px 12px 0;font-size:13px;line-height:1.6;color:var(--muted)}
 .booking-fallback a{color:var(--navy);font-weight:700;text-underline-offset:3px}
-@media(max-width:480px){
-  .booking-section{margin-bottom:26px;padding:22px 0}
-  .booking-intro{padding:0 8px}
-  .booking-calendar{border-radius:12px}
-  .booking-widget{height:750px}
+
+/* Responsive navigation and layout — preserve the original desktop design. */
+.menu-toggle{display:none}
+.site-header .brand{order:0}
+.site-header .primary-nav{order:1}
+.site-header .nav-cta{order:2}
+@media(max-width:1024px){
+  .landing-page{padding-inline:clamp(20px,4vw,48px)}
+  .phase-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(min-width:320px) and (max-width:361px){
-  .booking-calendar{width:calc(100% + 40px);max-width:none;margin-inline:-20px;border-inline:0;border-radius:0}
+@media(max-width:900px){
+  .site-header{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto auto;
+    align-items:center;
+    gap:8px;
+    padding:9px 0;
+  }
+  .site-header .brand{grid-column:1;min-width:0;gap:8px;font-size:14px}
+  .site-header .brand-mark{width:36px;height:36px}
+  .site-header .brand small{font-size:8px}
+  .nav-cta{grid-column:2;min-height:44px;padding:10px 12px;font-size:12px;gap:6px}
+  .menu-toggle{
+    grid-column:3;order:3;display:grid;place-items:center;width:44px;height:44px;padding:0;
+    background:transparent;color:var(--navy);border:1px solid #ded2c1;
+    border-radius:9px;cursor:pointer;
+  }
+  .menu-toggle:focus-visible{outline:3px solid #a58b68;outline-offset:2px}
+  .primary-nav{
+    display:none;position:absolute;inset:100% 0 auto;
+    padding:8px;background:var(--ivory);border:1px solid #ded2c1;
+    border-radius:0 0 14px 14px;box-shadow:0 12px 24px #152c401c;
+  }
+  .primary-nav.is-open{display:grid;gap:0}
+  .primary-nav a{display:flex;align-items:center;min-height:46px;padding:10px 14px;font-size:15px}
+  .primary-nav a+a{border-top:1px solid #ded2c1}
+  .landing-page main,.landing-page section[id]{scroll-margin-top:76px}
+  .hero{margin-top:20px;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+  .hero-copy{padding:clamp(24px,4vw,36px)}
+  .hero h1{font-size:clamp(32px,5vw,45px)}
+  .hero-description{font-size:16px;line-height:1.6;margin:18px 0 22px}
+  .hero-portrait{padding:18px 6px 0}
+  .hero-portrait img{max-height:460px}
+  .fit-section,.closing,.faq-section{grid-template-columns:minmax(0,1fr);gap:20px}
+}
+@media(max-width:700px){
+  .landing-page{--page-gutter:clamp(12px,4vw,22px);padding-inline:var(--page-gutter)}
+  .site-header .brand{font-size:clamp(12px,3.3vw,15px)}
+  .hero{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"eyebrow" "headline" "portrait" "description" "action" "note";
+    gap:0;padding:22px 18px 20px;margin:14px 0 24px;
+    border-radius:20px;box-shadow:0 8px 24px #152c4014;
+  }
+  .hero-copy{display:contents}
+  .hero .eyebrow{grid-area:eyebrow;margin-bottom:10px;font-size:10px;letter-spacing:.09em}
+  .hero h1{grid-area:headline;font-size:clamp(30px,8.3vw,43px);line-height:1.08;letter-spacing:-.035em;text-wrap:balance}
+  .hero-portrait{
+    grid-area:portrait;height:clamp(176px,49vw,255px);padding:9px 0 0;
+    margin:16px 0 0;border-radius:13px;align-items:flex-start;
+    background:radial-gradient(ellipse at 50% 36%,#f6e9d5 0%,#e8cda6 68%,#d7b889 100%);
+  }
+  .hero-portrait img{
+    width:clamp(166px,61%,270px);max-width:100%;height:auto;max-height:none;
+    object-fit:contain;object-position:center top;
+  }
+  .hero-description{grid-area:description;margin:16px 0;font-size:15px;line-height:1.55}
+  .hero .booking-button{grid-area:action}
+  .hero .call-note{grid-area:note;margin:10px 0 0;font-size:12px;line-height:1.45}
+  .booking-button{width:100%;min-height:48px;padding:12px 15px;gap:12px;font-size:14px;border-radius:10px}
+  .booking-button span{flex:none;font-size:18px}
+  .landing-page h2{font-size:clamp(27px,7.4vw,36px);letter-spacing:-.035em;line-height:1.13}
+  .eyebrow{font-size:10px;letter-spacing:.11em;margin-bottom:10px}
+  .section-description{font-size:15px;line-height:1.6;margin:12px 0 20px}
+  .booking-section{margin-bottom:24px;padding:10px 0 22px}
+  .booking-intro{max-width:470px;padding:0 4px;margin-bottom:18px}
+  .booking-intro .eyebrow{margin-bottom:10px}
+  .booking-intro .section-description{margin-top:10px}
+  .booking-calendar{border-radius:12px;box-shadow:0 5px 18px #152c400d}
+  .booking-widget{height:700px}
+  .booking-fallback{font-size:13px;margin:12px 4px 0}
+  .fit-section,.closing{padding:22px 18px;gap:16px;border-radius:16px}
+  .fit-section ul{list-style:none;padding:0;font-size:14px;line-height:1.55;gap:12px}
+  .fit-section li{position:relative;padding-left:25px}
+  .fit-section li::before{content:'✓';position:absolute;left:0;top:0;font-weight:700;color:var(--sage)}
+  .programme{padding:38px 0}
+  .phase-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+  .phase-card{position:relative;padding:16px 16px 16px 19px;border-radius:12px;border-left:3px solid #c3a477}
+  .phase-meta span:first-child{font-size:26px}
+  .phase-meta span:last-child{background:#f3e8d7;padding:5px 9px;border-radius:999px;white-space:nowrap}
+  .phase-card h3{margin:9px 0 5px;font-size:16px}
+  .phase-card p{font-size:14px;line-height:1.55}
+  .faq-section{gap:16px;padding:0 0 32px}
+  .faq-list details{padding:12px 0}
+  .faq-list summary{min-height:44px;font-size:15px;gap:12px}
+  .faq-list details p{font-size:14px;line-height:1.6;margin:6px 0 8px}
+  .closing{margin-bottom:28px}
+  .closing p:not(.eyebrow){font-size:15px;margin:12px 0 0;line-height:1.55}
+  .closing .closing-note{font-size:12px}
+  .site-footer{flex-direction:column;align-items:flex-start;gap:12px;padding:18px 0 24px}
+  .site-footer nav{gap:2px 18px}
+  .site-footer nav a{display:flex;align-items:center;min-height:44px}
+}
+@media(min-width:481px) and (max-width:700px){
+  .hero{padding:26px 24px}
+  .phase-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:360px){
+  .site-header{gap:6px}
+  .site-header .brand{font-size:11px;gap:6px}
+  .site-header .brand-mark{width:30px;height:30px}
+  .site-header .brand small{font-size:7px;letter-spacing:.08em}
+  .nav-cta{padding-inline:8px;font-size:11px}
+  .nav-cta span{display:none}
+  .hero{padding-inline:15px}
+  .hero h1{font-size:29px}
+  .booking-calendar{width:calc(100% + 2 * var(--page-gutter));margin-inline:calc(-1 * var(--page-gutter));border-inline:0;border-radius:0}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
 }
