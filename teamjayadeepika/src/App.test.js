@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent, within } from '@testing-library/react';
 import App from './App';
 
 test('renders positioning and working discovery call destinations', () => {
@@ -33,4 +33,40 @@ test('places one inline Calendly booking section immediately after the hero', ()
   expect(container.querySelector('.hero').nextElementSibling).toBe(booking);
   expect(booking.querySelector('.booking-widget')).toHaveAttribute('data-url', 'https://calendly.com/jayadeepikanadikattu/coaching-business-discovery-call');
   expect(document.querySelectorAll('#calendly-widget-script')).toHaveLength(1);
+});
+
+test('mobile menu opens, closes on navigation, and returns focus on Escape', () => {
+  render(<App />);
+  const toggle = screen.getByRole('button', {name: 'Open navigation'});
+  const nav = screen.getByRole('navigation', { name: 'Main navigation' });
+  expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  fireEvent.click(toggle);
+  expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  expect(nav).toHaveClass('is-open');
+  fireEvent.click(within(nav).getByRole('link', {name: 'Programme'}));
+  expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  expect(nav).not.toHaveClass('is-open');
+  fireEvent.click(toggle);
+  fireEvent.keyDown(nav, {key: 'Escape'});
+  expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  expect(toggle).toHaveFocus();
+});
+
+test('uses the compact Calendly embed on narrow screens without changing the booking destination', () => {
+  const originalWidth = window.innerWidth;
+  const originalCalendly = window.Calendly;
+  const initInlineWidget = jest.fn();
+  try {
+    window.innerWidth = 390;
+    window.Calendly = {initInlineWidget};
+    render(<App />);
+    expect(initInlineWidget).toHaveBeenCalledWith(expect.objectContaining({
+      url: 'https://calendly.com/jayadeepikanadikattu/coaching-business-discovery-call?hide_event_type_details=1&primary_color=152c40',
+      resize: true
+    }));
+    expect(screen.getByRole('link', {name: /open calendly/i})).toHaveAttribute('href', 'https://calendly.com/jayadeepikanadikattu/coaching-business-discovery-call');
+  } finally {
+    window.innerWidth = originalWidth;
+    window.Calendly = originalCalendly;
+  }
 });

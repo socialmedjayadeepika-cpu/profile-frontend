@@ -31,7 +31,9 @@ function BookingSection() {
       try {
         parent.replaceChildren();
         window.Calendly.initInlineWidget({
-          url: bookingUrl,
+          // The website already explains the call; avoid repeating the full event
+          // description on small screens. Keep the desktop embed unchanged.
+          url: window.innerWidth <= 700 ? `${bookingUrl}?hide_event_type_details=1&primary_color=152c40` : bookingUrl,
           parentElement: parent,
           resize: true,
         });
@@ -94,18 +96,40 @@ function BrandLogo() {
 }
 
 function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef(null);
+
+  function closeMenu() {
+    setMenuOpen(false);
+  }
+
+  function handleMenuKeyDown(event) {
+    if (event.key === 'Escape' && menuOpen) {
+      closeMenu();
+      menuButtonRef.current?.focus();
+    }
+  }
+
   return (
     <div className="landing-page">
       <a className="skip-link" href="#top">Skip to content</a>
-      <header className="site-header">
-        <a className="brand" href="#top"><BrandLogo /><span>Team Jayadeepika<small>EXPERT TO COACH</small></span></a>
-        <nav className="primary-nav" aria-label="Main navigation">
-          <a href="#top">Home</a>
-          <a href="#about">Who it's for</a>
-          <a href="#programme">Programme</a>
-          <a href="#faq">FAQs</a>
+      <header className="site-header" onKeyDown={handleMenuKeyDown}>
+        <a className="brand" href="#top" onClick={closeMenu}><BrandLogo /><span>Team Jayadeepika<small>EXPERT TO COACH</small></span></a>
+        <a className="nav-cta" href="#booking" onClick={closeMenu}>Book a call <span aria-hidden="true">↓</span></a>
+        <button type="button" className="menu-toggle" ref={menuButtonRef}
+          aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
+          aria-expanded={menuOpen} aria-controls="primary-navigation"
+          onClick={() => setMenuOpen(open => !open)}>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+            {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+          </svg>
+        </button>
+        <nav id="primary-navigation" className={`primary-nav${menuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
+          <a href="#top" onClick={closeMenu}>Home</a>
+          <a href="#about" onClick={closeMenu}>Who it's for</a>
+          <a href="#programme" onClick={closeMenu}>Programme</a>
+          <a href="#faq" onClick={closeMenu}>FAQs</a>
         </nav>
-        <a className="nav-cta" href="#booking">Book a call <span aria-hidden="true">↓</span></a>
       </header>
       <main id="top">
         <section className="hero" aria-labelledby="hero-title">
