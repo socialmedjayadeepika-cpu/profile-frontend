@@ -1,70 +1,15 @@
-# Getting Started with Create React App
+# Team Jayadeepika — React frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+The existing public Expert to Coach landing page and Calendly/Zoom booking flow remain intact. Phase 1 adds a lazy-loaded private portal, accessible from the footer or /#portal. Fragment routing avoids changing the public site's deployment routing. Admins can invite clients, see real account counts and manage pending invitations; clients can activate a single-use link and view their own private account. CRM, payments, cohorts and training are follow-up phases.
 
-## Available Scripts
+## Run
+From this directory: npm ci --legacy-peer-deps (existing CRA peer dependency resolution), npm start, npm test -- --watchAll=false, npm run build.
 
-In the project directory, you can run:
+## API configuration
+Copy .env.example to .env.local for local development (start the backend and local PostgreSQL separately). For production, set REACT_APP_API_BASE_URL=https://api.teamjayadeepika.com as a **public** build variable in Vercel once Railway exposes that HTTPS custom subdomain. Do not put backend secrets in React environment variables. The API deliberately refuses arbitrary origins and uses credentialed requests with session-bound CSRF. Until configured, the private sign-in screen displays a setup notice; the public landing page continues working.
 
-### `npm start`
+The frontend uses server-authorized roles and HttpOnly cookies (no localStorage JWT/password storage). Admin account is bootstrapped on the backend only; there is no public registration or default password. Invite links use fragments, so the token is not sent in HTTP URLs. Share privately; server stores only digest and invalidates on use/replacement. No messages automatically sent.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Deploy only after reviewing/merging PRs. The PR-only CI workflow runs the React regression tests and production build without deploying. Keep preview deployments disabled; verify on the real HTTPS frontend/API origins before any client account goes live.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Backend repo: https://github.com/socialmedjayadeepika-cpu/profile-backend — see docs/architecture.md for full roadmap and Railway/DB setup. Production access/recovery, MFA and rate-limiting review remain launch gates.
