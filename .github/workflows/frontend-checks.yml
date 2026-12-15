@@ -17,7 +17,7 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: teamjayadeepika/package-lock.json
-      - run: npm ci
+      - run: npm ci --legacy-peer-deps
       - run: npm test -- --watchAll=false --runInBand
         env:
           CI: 'true'
