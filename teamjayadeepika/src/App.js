@@ -174,7 +174,7 @@ function App() {
       </main>
       <footer className="site-footer">
         <div><a className="brand footer-brand" href="#top"><BrandLogo /><span>Team Jayadeepika</span></a><p>Build with clarity. Grow with intention.</p></div>
-        <nav aria-label="Footer navigation"><a href="#about">Who it's for</a><a href="#programme">Programme</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></nav>
+        <nav aria-label="Footer navigation"><a href="#about">Who it's for</a><a href="#programme">Programme</a><a href="#faq">FAQs</a><a href="#contact">Contact</a><a href="#portal">Client / admin login</a></nav>
       </footer>
     </div>
   );
